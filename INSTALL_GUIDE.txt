@@ -1,0 +1,31 @@
+CA Final AIR-1 Command Study OS — Fixed PWA Install Package
+
+Why the browser Install option was not showing:
+- Browsers usually DO NOT show Install when index.html is opened directly as file://.
+- PWA installation needs localhost or HTTPS.
+- Chrome/Edge may show the install option only after the service worker has controlled the page; refreshing once after opening through localhost/HTTPS helps.
+
+FASTEST LAPTOP TEST
+1. Unzip this ZIP.
+2. Open the unzipped folder.
+3. Start local server:
+   - Windows: double-click start_local_server_windows.bat
+   - Mac/Linux: run ./start_local_server_mac_linux.sh
+   - Manual: python3 -m http.server 8080
+4. Open this exact URL in Chrome or Edge:
+   http://localhost:8080
+5. Refresh once.
+6. Click the in-app "Install App" button or use browser menu → Install app.
+
+ANDROID TABLET / PHONE
+1. Upload the unzipped folder to HTTPS hosting such as Netlify, Vercel, GitHub Pages, or any HTTPS server.
+2. Open the HTTPS link in Chrome.
+3. Wait for the page to load, refresh once, then tap the in-app "Install App" button or Chrome menu → Add to Home screen / Install app.
+
+IPAD / IPHONE
+1. Open the HTTPS link in Safari.
+2. Tap Share → Add to Home Screen.
+3. iOS/iPadOS often does not show the Chrome-style install prompt; this is normal.
+
+Do not delete manifest.json, sw.js, icons/, favicon.ico or apple-touch-icon.png.
+Your study data is still stored in browser localStorage. Keep exporting backups from inside the app.

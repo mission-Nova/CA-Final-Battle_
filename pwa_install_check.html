@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PWA Install Check</title><link rel="manifest" href="./manifest.json"><style>body{font-family:system-ui;background:#01030a;color:#e5eefb;padding:24px}li{margin:10px 0}.ok{color:#34d399}.bad{color:#fb7185}.warn{color:#fbbf24}code{background:#111827;padding:2px 6px;border-radius:6px}</style></head><body><h1>CA AIR-1 OS — PWA Install Check</h1><ul id="out"></ul><p><a style="color:#f4d58d" href="./index.html">Open App</a></p><script>
+const out=document.getElementById('out');
+function add(cls,msg){const li=document.createElement('li');li.className=cls;li.innerHTML=msg;out.appendChild(li)}
+add(location.protocol==='file:'?'bad':'ok','Protocol: <code>'+location.protocol+'</code> '+(location.protocol==='file:'?'— install will not show. Use localhost/HTTPS.':'— OK'));
+add(window.isSecureContext?'ok':(location.hostname==='localhost'?'ok':'bad'),'Secure context: '+window.isSecureContext+' '+(location.hostname==='localhost'?'(localhost allowed)':''));
+add('serviceWorker' in navigator?'ok':'bad','Service worker support: '+('serviceWorker' in navigator));
+fetch('./manifest.json').then(r=>r.json()).then(m=>add('ok','Manifest loaded: '+m.name+' / display='+m.display)).catch(e=>add('bad','Manifest failed: '+e));
+if('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(()=>add('ok','Service worker registered and ready. Open index.html and refresh once.')).catch(e=>add('bad','Service worker failed: '+e));
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();add('ok','beforeinstallprompt fired: app is installable. Go to index.html and click Install App.');});
+setTimeout(()=>add('warn','If beforeinstallprompt does not fire here, open <code>index.html</code>, refresh once, and use browser menu → Install app. On iPad use Share → Add to Home Screen.'),2500);
+</script></body></html>
